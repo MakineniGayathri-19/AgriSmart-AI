@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Disease Detection – AgriSmart AI</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+<body>
+<!-- NAV -->
+<nav class="navbar navbar-simple">
+  <a class="nav-brand" href="/">
+    <span class="brand-icon">🌱</span>
+    <span class="brand-text">AgriSmart AI</span>
+  </a>
+  <a href="/" class="back-link">← Home</a>
+</nav>
+
+<!-- HEADER -->
+<section class="page-header">
+  <div class="page-icon">🍃</div>
+  <h1>Plant Disease Detection</h1>
+  <p>Upload a clear photograph of a plant leaf to check for possible diseases using Artificial Intelligence.</p>
+</section>
+
+<div class="form-container">
+  <div class="upload-panel">
+    <h2>Upload Plant Leaf Image</h2>
+
+    <!-- Drop Zone -->
+    <div class="drop-zone" id="drop-zone"
+         ondragover="event.preventDefault(); this.classList.add('drag-active')"
+         ondragleave="this.classList.remove('drag-active')"
+         ondrop="handleDrop(event)">
+      <div class="drop-icon">📷</div>
+      <p class="drop-title">Choose or Capture a Leaf Photo</p>
+      <p class="drop-hint">For better results, upload a clear image showing the entire leaf.</p>
+      <input type="file" id="leaf-file" accept="image/*" onchange="previewImage(event)">
+      <label for="leaf-file" class="upload-label">Choose File</label>
+      <span id="file-name-display" class="file-name-display">No file chosen</span>
+    </div>
+
+    <!-- Preview -->
+    <div id="preview-container" style="display:none" class="preview-container">
+      <img id="leaf-preview" src="" alt="Leaf preview" class="leaf-preview-img">
+      <button class="btn-remove" onclick="removeImage()">✕ Remove</button>
+    </div>
+
+    <!-- Guidelines -->
+    <div class="tips-box">
+      <h4>📌 Tips for Best Results</h4>
+      <ul>
+        <li>Use clear, well-lit photos of a single leaf</li>
+        <li>Avoid blurry or very dark images</li>
+        <li>Show the full leaf including edges</li>
+        <li>Supported: JPG, PNG, JPEG</li>
+      </ul>
+    </div>
+
+    <div class="tips-box">
+      <h4>🖼 Sample Leaf Images</h4>
+      <p>Select a sample directly, or download and upload your own image.</p>
+      <div class="sample-image-actions">
+        <button type="button" class="upload-label" onclick="useSampleImage('healthy_leaf.png')">Healthy sample</button>
+        <button type="button" class="upload-label" onclick="useSampleImage('green_leaf.png')">Green sample</button>
+        <button type="button" class="upload-label" onclick="useSampleImage('diseased_leaf.png')">Diseased sample</button>
+      </div>
+    </div>
+
+    <button class="btn-submit" id="detect-btn" onclick="detectDisease()" disabled>
+      🍃 Detect Plant Disease
+    </button>
+
+    <p class="disclaimer">AI predictions are preliminary and should be confirmed by an agricultural expert when needed.</p>
+  </div>
+
+  <!-- Loading -->
+  <div id="loading-panel" style="display:none" class="loading-panel">
+    <div class="spinner"></div>
+    <p>Analysing leaf image using CNN model...</p>
+    <p class="loading-sub">Processing: RGB conversion → Resize 128×128 → CNN → Softmax</p>
+  </div>
+
+  <!-- Result -->
+  <div id="disease-result" style="display:none" class="disease-result-panel">
+    <h2>🔬 Detection Result</h2>
+
+    <div id="result-badge" class="result-badge"></div>
+
+    <div class="result-grid">
+      <div class="result-item">
+        <span class="result-label">Plant</span>
+        <span class="result-value" id="res-plant">—</span>
+      </div>
+      <div class="result-item">
+        <span class="result-label">Disease</span>
+        <span class="result-value" id="res-disease">—</span>
+      </div>
+      <div class="result-item">
+        <span class="result-label">Status</span>
+        <span class="result-value" id="res-status">—</span>
+      </div>
+      <div class="result-item">
+        <span class="result-label">Confidence</span>
+        <span class="result-value" id="res-confidence">—</span>
+      </div>
+    </div>
+
+    <!-- Confidence Bar -->
+    <div class="conf-bar-wrap">
+      <div class="conf-bar-label">Model Confidence</div>
+      <div class="conf-bar-bg">
+        <div class="conf-bar-fill" id="conf-bar"></div>
+      </div>
+    </div>
+
+    <!-- Remedy -->
+    <div class="remedy-box" id="remedy-box">
+      <h4>💊 Recommended Action</h4>
+      <p id="remedy-text">—</p>
+    </div>
+
+    <div class="result-note">
+      ⚠️ This is an AI prediction. Always consult a certified agricultural expert before treatment.
+    </div>
+
+    <button class="btn-secondary" onclick="resetDisease()">↩ Detect Another</button>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>© 2026 AgriSmart AI | Intelligent Agriculture System</p>
+</footer>
+
+<script src="/static/js/disease.js"></script>
+</body>
+</html>

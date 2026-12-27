@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriSmart AI – Intelligent Agriculture System</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+<body>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-stack" role="status" aria-live="polite">
+    {% for category, message in messages %}
+      <div class="flash-message {{ category }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+<!-- NAV -->
+<nav class="navbar">
+  <a class="nav-brand" href="/">
+    <span class="brand-icon">🌱</span>
+    <span class="brand-text">AgriSmart AI</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleNavigation()">☰</button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="/" class="active">Home</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="/logout" class="btn-signup">Log Out</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Welcome to AgriSmart AI</h1>
+    <p class="hero-sub">Smart Technology for Better Farming</p>
+    <p class="hero-desc">Empowering farmers with Artificial Intelligence for smarter crop selection and plant disease detection.</p>
+    <a href="#features" class="btn-hero">Get Started</a>
+  </div>
+</section>
+
+<!-- FEATURES / AI SOLUTIONS -->
+<section class="features" id="features">
+  <h2>Our AI Solutions</h2>
+  <div class="cards-row">
+
+    <div class="solution-card">
+      <div class="solution-icon">🌾</div>
+      <h3>Crop Recommendation</h3>
+      <p>Find suitable crops using soil information, season and environmental conditions.</p>
+      <a href="/crop" class="btn-primary">Explore Crop Recommendation</a>
+    </div>
+
+    <div class="solution-card">
+      <div class="solution-icon">🍃</div>
+      <h3>Plant Disease Detection</h3>
+      <p>Upload a plant leaf image and identify possible diseases using AI.</p>
+      <a href="/disease" class="btn-primary">Detect Plant Disease</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="about">
+  <h2>How AgriSmart AI Works</h2>
+  <div class="steps-row">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-icon">📋</div>
+      <h4>Enter Farm Details</h4>
+      <p>Provide soil type, season, and water source — or upload your soil report.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-icon">🤖</div>
+      <h4>AI Analysis</h4>
+      <p>Our Random Forest model (100 trees) or CNN analyses your inputs.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-icon">🌾</div>
+      <h4>Get Results</h4>
+      <p>Receive crop recommendations or disease detection with confidence score.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-bar">
+  <div class="stat"><span class="stat-num">23</span><span class="stat-label">Crops</span></div>
+  <div class="stat"><span class="stat-num">38</span><span class="stat-label">Disease Classes</span></div>
+  <div class="stat"><span class="stat-num">100</span><span class="stat-label">Decision Trees</span></div>
+  <div class="stat"><span class="stat-num">91%</span><span class="stat-label">Model Accuracy</span></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© 2026 AgriSmart AI | Intelligent Agriculture System</p>
+</footer>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crop Recommendation – AgriSmart AI</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+<body>
+<!-- NAV -->
+<nav class="navbar navbar-simple">
+  <a class="nav-brand" href="/">
+    <span class="brand-icon">🌱</span>
+    <span class="brand-text">AgriSmart AI</span>
+  </a>
+  <a href="/" class="back-link">← Home</a>
+</nav>
+
+<!-- HEADER -->
+<section class="page-header">
+  <div class="page-icon">🌾</div>
+  <h1>Crop Recommendation</h1>
+  <p>Choose a mode to find suitable crops for your farm.</p>
+  <!-- Mode Toggle -->
+  <div class="mode-toggle">
+    <button class="mode-btn active" id="btn-simple" onclick="switchMode('simple')">🧑‍🌾 Simple Farmer Mode</button>
+    <button class="mode-btn" id="btn-advanced" onclick="switchMode('advanced')">🔬 Advanced Mode</button>
+  </div>
+</section>
+
+<div class="form-container">
+
+  <!-- ═══════ SIMPLE FARMER MODE ═══════ -->
+  <div id="simple-panel" class="mode-panel active-panel">
+    <h2>Simple Farmer Mode</h2>
+    <p class="panel-desc">Provide the basic information about your farm.</p>
+
+    <form id="simple-form" onsubmit="submitSimple(event)">
+
+      <div class="form-group">
+        <label>Soil Type</label>
+        <select name="soil_type" required>
+          <option value="">Select soil type</option>
+          <option value="alluvial">Alluvial Soil</option>
+          <option value="black">Black Soil (Regur)</option>
+          <option value="red">Red Soil</option>
+          <option value="laterite">Laterite Soil</option>
+          <option value="sandy">Sandy Soil</option>
+          <option value="loamy">Loamy Soil</option>
+          <option value="clay">Clay Soil</option>
+          <option value="silty">Silty Soil</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Season</label>
+        <select name="season" required>
+          <option value="">Select season</option>
+          <option value="kharif">Kharif (June – October)</option>
+          <option value="rabi">Rabi (November – April)</option>
+          <option value="zaid">Zaid (March – June)</option>
+          <option value="annual">Annual</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Sowing Month</label>
+        <select name="sowing_month">
+          <option value="">Select month</option>
+          <option>January</option><option>February</option><option>March</option>
+          <option>April</option><option>May</option><option>June</option>
+          <option>July</option><option>August</option><option>September</option>
+          <option>October</option><option>November</option><option>December</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Water Source</label>
+        <select name="water_source">
+          <option value="">Select water source</option>
+          <option value="canal">Canal Irrigation</option>
+          <option value="borewell">Borewell / Groundwater</option>
+          <option value="rainwater">Rainwater</option>
+          <option value="river">River</option>
+          <option value="tank">Tank / Pond</option>
+        </select>
+      </div>
+
+      <!-- OCR Upload Option -->
+      <div class="ocr-box">
+        <h4>📄 Option 1: Upload Soil Test Report</h4>
+        <p>Upload a photograph or PDF of your soil laboratory test report.</p>
+        <div class="file-upload-area">
+          <input type="file" id="soil-report-simple" accept=".pdf,.png,.jpg,.jpeg" onchange="extractOCR('simple')">
+          <label for="soil-report-simple" class="upload-label">
+            📁 Choose File (PDF or Image)
+          </label>
+          <span id="simple-file-name" class="file-name-display">No file chosen</span>
+        </div>
+        <div id="ocr-loading-simple" class="ocr-loading" style="display:none">🔄 Extracting values via OCR...</div>
+        <div id="ocr-result-simple" class="ocr-result" style="display:none"></div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="simple-submit-btn">
+        🌾 Get Crop Recommendation
+      </button>
+    </form>
+  </div>
+
+  <!-- ═══════ ADVANCED MODE ═══════ -->
+  <div id="advanced-panel" class="mode-panel" style="display:none">
+    <h2>Advanced Mode</h2>
+    <p class="panel-desc">Enter exact soil nutrient values for precise recommendations.</p>
+
+    <!-- OCR Upload for Advanced -->
+    <div class="ocr-box">
+      <h4>📄 Auto-fill from Soil Report (OCR)</h4>
+      <p>Upload your soil laboratory report — values will be extracted automatically.</p>
+      <div class="file-upload-area">
+        <input type="file" id="soil-report-adv" accept=".pdf,.png,.jpg,.jpeg" onchange="extractOCR('advanced')">
+        <label for="soil-report-adv" class="upload-label">📁 Choose File (PDF or Image)</label>
+        <span id="adv-file-name" class="file-name-display">No file chosen</span>
+      </div>
+      <div id="ocr-loading-adv" class="ocr-loading" style="display:none">🔄 Extracting values via OCR...</div>
+      <div id="ocr-result-adv" class="ocr-result" style="display:none"></div>
+    </div>
+
+    <form id="advanced-form" onsubmit="submitAdvanced(event)">
+      <div class="inputs-grid">
+        <div class="form-group">
+          <label>Nitrogen (N) <span class="unit">kg/ha</span></label>
+          <input type="number" id="adv-N" name="N" placeholder="e.g. 90" min="0" max="200" required>
+        </div>
+        <div class="form-group">
+          <label>Phosphorus (P) <span class="unit">kg/ha</span></label>
+          <input type="number" id="adv-P" name="P" placeholder="e.g. 42" min="0" max="150" required>
+        </div>
+        <div class="form-group">
+          <label>Potassium (K) <span class="unit">kg/ha</span></label>
+          <input type="number" id="adv-K" name="K" placeholder="e.g. 43" min="0" max="150" required>
+        </div>
+        <div class="form-group">
+          <label>Temperature <span class="unit">°C</span></label>
+          <input type="number" id="adv-temp" name="temperature" placeholder="e.g. 25" step="0.1" min="-10" max="50" required>
+        </div>
+        <div class="form-group">
+          <label>Humidity <span class="unit">%</span></label>
+          <input type="number" id="adv-hum" name="humidity" placeholder="e.g. 70" step="0.1" min="0" max="100" required>
+        </div>
+        <div class="form-group">
+          <label>Soil pH</label>
+          <input type="number" id="adv-ph" name="ph" placeholder="e.g. 6.5" step="0.1" min="0" max="14" required>
+        </div>
+        <div class="form-group">
+          <label>Rainfall <span class="unit">mm</span></label>
+          <input type="number" id="adv-rain" name="rainfall" placeholder="e.g. 100" step="0.1" min="0" max="500" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">🔬 Get Precise Recommendation</button>
+    </form>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result-section" style="display:none" class="result-section">
+    <h2>🌾 Crop Recommendation Results</h2>
+    <div id="result-cards" class="result-cards"></div>
+    <div class="result-note">
+      ⚠️ AI predictions are advisory. Consult an agricultural expert for final decisions.
+    </div>
+    <button class="btn-secondary" onclick="resetForm()">↩ Try Again</button>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <p>© 2026 AgriSmart AI | Intelligent Agriculture System</p>
+</footer>
+
+<script src="/static/js/crop.js"></script>
+</body>
+</html>
